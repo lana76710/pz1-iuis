@@ -1,0 +1,237 @@
+<Window x:Class="IrisVanHerpenCMS.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:converters="clr-namespace:IrisVanHerpenCMS.Converters"
+        Title="Iris Van Herpen — Haute Couture Archive"
+        Width="1100" Height="720"
+        MinWidth="900" MinHeight="550"
+        WindowStartupLocation="CenterScreen"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent">
+
+    <Window.Resources>
+        <converters:RelativePathToImageConverter x:Key="ImageConverter"/>
+        <converters:DateTimeToStringConverter x:Key="DateConverter"/>
+        <converters:BoolToVisibilityConverter x:Key="BoolToVisibility"/>
+    </Window.Resources>
+
+    <Border Background="{StaticResource BackgroundDarkBrush}"
+            BorderBrush="{StaticResource BorderBrush}"
+            BorderThickness="1"
+            CornerRadius="4">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="48"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- Title bar -->
+            <Border Grid.Row="0" Background="#080808" CornerRadius="4,4,0,0"
+                    MouseLeftButtonDown="TitleBar_MouseLeftButtonDown">
+                <Grid>
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="18,0">
+                        <TextBlock Text="IRIS VAN HERPEN"
+                                   Foreground="{StaticResource TextPrimaryBrush}"
+                                   FontSize="13" FontFamily="{StaticResource TitleFont}"
+                                   VerticalAlignment="Center"/>
+                        <Rectangle Width="1" Height="16" Fill="{StaticResource BorderBrush}" Margin="12,0"/>
+                        <TextBlock Text="HAUTE COUTURE ARCHIVE"
+                                   Foreground="{StaticResource TextSecondaryBrush}"
+                                   FontSize="10" VerticalAlignment="Center"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                        <TextBlock x:Name="CurrentUserLabel"
+                                   Foreground="{StaticResource AccentGoldBrush}"
+                                   FontSize="11" VerticalAlignment="Center"
+                                   Margin="0,0,12,0"/>
+                        <Button Style="{StaticResource WindowControlButton}" Content="—"
+                                Click="MinimizeButton_Click" ToolTip="Minimize"/>
+                        <Button Style="{StaticResource WindowControlButton}" Content="□"
+                                Click="MaximizeButton_Click" ToolTip="Maximize"/>
+                        <Button Style="{StaticResource WindowCloseButton}" Content="✕"
+                                Click="CloseButton_Click" ToolTip="Exit to login"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- Main content -->
+            <Grid Grid.Row="1" Margin="20">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <!-- Header row -->
+                <Grid Grid.Row="0" Margin="0,0,0,16">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="Collection Archive"
+                                   Style="{StaticResource TitleText}"
+                                   FontSize="20"/>
+                        <TextBlock Text="IRIS VAN HERPEN DRESSES"
+                                   Style="{StaticResource SubtitleText}"
+                                   FontSize="10" Margin="0,4,0,0"/>
+                    </StackPanel>
+
+                    <!-- Action buttons (Admin only) -->
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center"
+                                x:Name="AdminButtonsPanel">
+                        <Button Content="+ ADD DRESS"
+                                Style="{StaticResource PrimaryButton}"
+                                Padding="16,10"
+                                Click="AddButton_Click"
+                                ToolTip="Add a new dress to the archive"
+                                Margin="0,0,10,0"/>
+                        <Button Content="⌦ DELETE SELECTED"
+                                Style="{StaticResource DangerButton}"
+                                Padding="16,10"
+                                Click="DeleteButton_Click"
+                                ToolTip="Delete all selected dresses"/>
+                    </StackPanel>
+                </Grid>
+
+                <Rectangle Grid.Row="1" Height="1" Fill="{StaticResource BorderBrush}" Margin="0,0,0,12"/>
+
+                <!-- Select-all checkbox + table -->
+                <Grid Grid.Row="2">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Select all (Admin only) -->
+                    <StackPanel Grid.Row="0" Orientation="Horizontal"
+                                x:Name="SelectAllPanel"
+                                Margin="0,0,0,8">
+                        <CheckBox x:Name="SelectAllCheckBox"
+                                  Style="{StaticResource IrisCheckBox}"
+                                  Content="Select all"
+                                  Checked="SelectAllCheckBox_Checked"
+                                  Unchecked="SelectAllCheckBox_Unchecked"
+                                  ToolTip="Check to select all rows for deletion"/>
+                    </StackPanel>
+
+                    <!-- DataGrid -->
+                    <DataGrid Grid.Row="1"
+                              x:Name="DressesDataGrid"
+                              Style="{StaticResource IrisDataGrid}"
+                              ColumnHeaderStyle="{StaticResource IrisDataGridColumnHeader}"
+                              RowStyle="{StaticResource IrisDataGridRow}"
+                              CellStyle="{StaticResource IrisDataGridCell}"
+                              SelectionChanged="DressesDataGrid_SelectionChanged">
+                        <DataGrid.Columns>
+
+                            <!-- Checkbox column -->
+                            <DataGridTemplateColumn Width="50" CanUserResize="False">
+                                <DataGridTemplateColumn.Header>
+                                    <TextBlock Text=""/>
+                                </DataGridTemplateColumn.Header>
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <CheckBox IsChecked="{Binding IsSelected, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                                  Style="{StaticResource IrisCheckBox}"
+                                                  HorizontalAlignment="Center"
+                                                  ToolTip="Select for deletion"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+
+                            <!-- Name / Hyperlink column -->
+                            <DataGridTemplateColumn Header="NAME" Width="220">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock VerticalAlignment="Center">
+                                            <Hyperlink x:Name="DressHyperlink"
+                                                       Click="DressHyperlink_Click"
+                                                       Tag="{Binding}"
+                                                       Foreground="{StaticResource AccentGoldBrush}"
+                                                       TextDecorations="None">
+                                                <Run Text="{Binding Name, Mode=OneWay}"/>
+                                            </Hyperlink>
+                                        </TextBlock>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+
+                            <!-- Collection column -->
+                            <DataGridTemplateColumn Header="COLLECTION" Width="180">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding Collection}"
+                                                   Foreground="{StaticResource TextSecondaryBrush}"
+                                                   VerticalAlignment="Center"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+
+                            <!-- Image column -->
+                            <DataGridTemplateColumn Header="IMAGE" Width="90" CanUserResize="False">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Image Source="{Binding ImagePath, Converter={StaticResource ImageConverter}}"
+                                               Height="56" Width="56"
+                                               Stretch="UniformToFill"
+                                               HorizontalAlignment="Center"
+                                               VerticalAlignment="Center"
+                                               Margin="2"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+
+                            <!-- Date column -->
+                            <DataGridTemplateColumn Header="DATE ADDED" Width="150">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding DateAdded, Converter={StaticResource DateConverter}}"
+                                                   Foreground="{StaticResource TextSecondaryBrush}"
+                                                   VerticalAlignment="Center"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+
+                            <!-- Price column -->
+                            <DataGridTemplateColumn Header="PRICE (€)" Width="120">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding Price, StringFormat='{}{0:N0} €'}"
+                                                   Foreground="{StaticResource TextPrimaryBrush}"
+                                                   VerticalAlignment="Center"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <!-- Empty state message -->
+                    <TextBlock x:Name="EmptyStateText"
+                               Grid.Row="1"
+                               Text="No dresses in the archive. Add your first piece."
+                               Foreground="{StaticResource TextSecondaryBrush}"
+                               FontSize="14" FontStyle="Italic"
+                               HorizontalAlignment="Center" VerticalAlignment="Center"
+                               Visibility="Collapsed"/>
+                </Grid>
+            </Grid>
+
+            <!-- Status bar -->
+            <Border Grid.Row="2" Background="#080808" CornerRadius="0,0,4,4" Padding="18,8">
+                <Grid>
+                    <TextBlock x:Name="StatusText"
+                               Foreground="{StaticResource TextSecondaryBrush}"
+                               FontSize="11" VerticalAlignment="Center"/>
+                    <TextBlock x:Name="CountText"
+                               Foreground="{StaticResource TextSecondaryBrush}"
+                               FontSize="11" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                </Grid>
+            </Border>
+        </Grid>
+    </Border>
+</Window>

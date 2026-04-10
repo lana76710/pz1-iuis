@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Dresses xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <Dress>
+    <Id>d001syntopia</Id>
+    <Name>Syntopia Gown</Name>
+    <Collection>Syntopia</Collection>
+    <Price>85000</Price>
+    <ImagePath>Data/images/placeholder.png</ImagePath>
+    <RtfFilePath>Data/rtf/syntopia_gown.rtf</RtfFilePath>
+    <DateAdded>2024-03-15T10:30:00Z</DateAdded>
+  </Dress>
+  <Dress>
+    <Id>d002crystal</Id>
+    <Name>Crystallization Dress</Name>
+    <Collection>Crystallization</Collection>
+    <Price>120000</Price>
+    <ImagePath>Data/images/placeholder.png</ImagePath>
+    <RtfFilePath>Data/rtf/crystallization_dress.rtf</RtfFilePath>
+    <DateAdded>2024-04-02T14:15:00Z</DateAdded>
+  </Dress>
+  <Dress>
+    <Id>d003magnetic</Id>
+    <Name>Magnetic Motion Dress</Name>
+    <Collection>Magnetic Motion</Collection>
+    <Price>95000</Price>
+    <ImagePath>Data/images/placeholder.png</ImagePath>
+    <RtfFilePath>Data/rtf/magnetic_motion_dress.rtf</RtfFilePath>
+    <DateAdded>2024-05-20T09:00:00Z</DateAdded>
+  </Dress>
+</Dresses>

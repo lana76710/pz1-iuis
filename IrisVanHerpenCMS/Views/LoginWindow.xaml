@@ -1,0 +1,105 @@
+<Window x:Class="IrisVanHerpenCMS.Views.LoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Iris Van Herpen — CMS"
+        Width="420" Height="580"
+        WindowStartupLocation="CenterScreen"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        ResizeMode="NoResize">
+
+    <Window.Resources>
+        <Style x:Key="PlaceholderTextBox" TargetType="TextBox" BasedOn="{StaticResource IrisTextBox}">
+        </Style>
+    </Window.Resources>
+
+    <Border Background="{StaticResource BackgroundDarkBrush}"
+            BorderBrush="{StaticResource BorderBrush}"
+            BorderThickness="1"
+            CornerRadius="4">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="36"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- Title bar -->
+            <Border Grid.Row="0" Background="#080808" CornerRadius="4,4,0,0"
+                    MouseLeftButtonDown="TitleBar_MouseLeftButtonDown">
+                <Grid>
+                    <TextBlock Text="IRIS VAN HERPEN CMS"
+                               Foreground="{StaticResource TextSecondaryBrush}"
+                               FontSize="10" FontFamily="{StaticResource AccentFont}"
+                               VerticalAlignment="Center" Margin="14,0"/>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                        <Button Style="{StaticResource WindowCloseButton}"
+                                Content="✕" Click="CloseButton_Click"
+                                ToolTip="Exit"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- Login form -->
+            <StackPanel Grid.Row="1" VerticalAlignment="Center" Margin="50,0">
+
+                <!-- Logo / Brand -->
+                <StackPanel HorizontalAlignment="Center" Margin="0,0,0,40">
+                    <TextBlock Text="IRIS VAN HERPEN"
+                               Style="{StaticResource TitleText}"
+                               FontSize="22"
+                               HorizontalAlignment="Center"/>
+                    <Rectangle Height="1" Fill="{StaticResource AccentGoldBrush}" Margin="0,10,0,8"/>
+                    <TextBlock Text="HAUTE COUTURE ARCHIVE"
+                               Style="{StaticResource SubtitleText}"
+                               FontSize="10"
+                               HorizontalAlignment="Center"/>
+                </StackPanel>
+
+                <!-- Username -->
+                <TextBlock Text="USERNAME" Style="{StaticResource FieldLabel}"/>
+                <TextBox x:Name="UsernameTextBox"
+                         Style="{StaticResource IrisTextBox}"
+                         Margin="0,0,0,4"
+                         ToolTip="Enter your username"/>
+                <TextBlock x:Name="UsernameError" Style="{StaticResource ErrorText}" Visibility="Collapsed"/>
+
+                <!-- Password -->
+                <TextBlock Text="PASSWORD" Style="{StaticResource FieldLabel}" Margin="0,16,0,4"/>
+                <PasswordBox x:Name="PasswordBox"
+                             Style="{StaticResource IrisPasswordBox}"
+                             Margin="0,0,0,4"
+                             ToolTip="Enter your password"
+                             KeyDown="PasswordBox_KeyDown"/>
+                <TextBlock x:Name="PasswordError" Style="{StaticResource ErrorText}" Visibility="Collapsed"/>
+
+                <!-- Login error -->
+                <TextBlock x:Name="LoginError"
+                           Style="{StaticResource ErrorText}"
+                           Margin="0,8,0,0"
+                           TextWrapping="Wrap"
+                           Visibility="Collapsed"/>
+
+                <!-- Buttons -->
+                <Button Content="SIGN IN"
+                        Style="{StaticResource PrimaryButton}"
+                        Margin="0,28,0,0"
+                        Click="LoginButton_Click"
+                        ToolTip="Sign in to the system"
+                        IsDefault="True"/>
+
+                <Button Content="EXIT"
+                        Style="{StaticResource SecondaryButton}"
+                        Margin="0,10,0,0"
+                        Click="ExitButton_Click"
+                        ToolTip="Close the application"/>
+
+                <!-- Hint -->
+                <TextBlock Margin="0,30,0,0" HorizontalAlignment="Center" TextAlignment="Center">
+                    <Run Text="admin / admin123  •  visitor / visitor123"
+                         Foreground="#333" FontSize="10"/>
+                </TextBlock>
+            </StackPanel>
+        </Grid>
+    </Border>
+</Window>
